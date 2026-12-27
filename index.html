@@ -4,7 +4,7 @@
  if(!k) return dis('Ouvre cette page avec le lien complet que tu as reçu.');
  if(!window.crypto?.subtle) return dis('Ouvre ce lien dans Chrome ou Safari.');
  for(let e=0;;e++) try{
-  const r=await fetch('jeu.bin?9b824ed11b'); if(!r.ok) throw Error(r.status); const u=new Uint8Array(await r.arrayBuffer()), te=new TextEncoder();
+  const r=await fetch('jeu.bin?3c5771b014'); if(!r.ok) throw Error(r.status); const u=new Uint8Array(await r.arrayBuffer()), te=new TextEncoder();
   let d; try{ const m=await crypto.subtle.importKey('raw',te.encode(k),'HKDF',false,['deriveKey']), c=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:te.encode('blm-jeu'),info:new Uint8Array()},m,{name:'AES-GCM',length:256},false,['decrypt']); d=JSON.parse(new TextDecoder().decode(fflate.inflateSync(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},c,u.slice(12)))))) }catch{ return dis('Ce lien n’est pas complet. Demande au Maître du Jeu de te le renvoyer.') }
   window.FICH={}; for(const f in d.files) FICH[f]=URL.createObjectURL(new Blob([Uint8Array.from(atob(d.files[f]),x=>x.charCodeAt(0))],{type:f.endsWith('.webp')?'image/webp':'font/woff2'}));
   document.querySelector('style').textContent=d.css.replace(/url\(([a-z0-9-]+\.woff2)\)/g,(_,f)=>'url('+FICH[f]+')'); document.title='Bas les masques'; document.body.innerHTML=d.corps; const s=document.createElement('script'); s.textContent=d.js; document.body.append(s); return
